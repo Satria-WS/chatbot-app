@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getServerSession } from "@/lib/auth";
 import { db } from "@/lib/db";
 import {
@@ -106,6 +107,9 @@ export async function POST(request: Request) {
       fileType: document.fileType,
       buffer,
     });
+
+    revalidatePath("/documents");
+    revalidatePath("/chat");
 
     return NextResponse.json(
       {

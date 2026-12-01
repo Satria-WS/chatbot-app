@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -27,16 +27,17 @@ type DocumentListProps = {
 
 export function DocumentList({ documents }: DocumentListProps) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [isPending, setIsPending] = useState(false);
   const [targetToDelete, setTargetToDelete] = useState<DocumentSummary | null>(
     null
   );
 
-  const handleConfirmDelete = () => {
-    if (!targetToDelete) return;
+  const handleConfirmDelete = async () => {
+    if (!targetToDelete || isPending) return;
     const documentId = targetToDelete.id;
 
-    startTransition(async () => {
+    setIsPending(true);
+    try {
       const result = await deleteDocumentAction({ documentId });
       if (!result.success) {
         toast.error(result.message);
@@ -46,7 +47,9 @@ export function DocumentList({ documents }: DocumentListProps) {
       toast.success(result.message);
       setTargetToDelete(null);
       router.refresh();
-    });
+    } finally {
+      setIsPending(false);
+    }
   };
 
   if (documents.length === 0) {
