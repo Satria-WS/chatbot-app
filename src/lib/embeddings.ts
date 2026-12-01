@@ -1,10 +1,18 @@
 import "server-only";
 
-import { GoogleGenerativeAI, TaskType } from "@google/generative-ai";
+import {
+  GoogleGenerativeAI,
+  TaskType,
+  type EmbedContentRequest,
+} from "@google/generative-ai";
 
 export const EMBEDDING_DIMENSIONS = 768;
-const DEFAULT_EMBEDDING_MODEL = "text-embedding-004";
+const DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001";
 const EMBEDDING_BATCH_SIZE = 50;
+
+type DimensionEmbedRequest = EmbedContentRequest & {
+  outputDimensionality?: number;
+};
 
 let genAIClient: GoogleGenerativeAI | null = null;
 
@@ -46,10 +54,12 @@ export function formatVectorLiteral(embedding: number[]): string {
 
 export async function embedQuery(text: string): Promise<number[]> {
   const model = getEmbeddingModel();
-  const result = await model.embedContent({
+  const request: DimensionEmbedRequest = {
     content: { role: "user", parts: [{ text }] },
     taskType: TaskType.RETRIEVAL_QUERY,
-  });
+    outputDimensionality: EMBEDDING_DIMENSIONS,
+  };
+  const result = await model.embedContent(request);
 
   return normalizeEmbedding(result.embedding.values);
 }
@@ -65,13 +75,13 @@ export async function embedDocuments(
 
   for (let i = 0; i < texts.length; i += EMBEDDING_BATCH_SIZE) {
     const batch = texts.slice(i, i + EMBEDDING_BATCH_SIZE);
-    const response = await model.batchEmbedContents({
-      requests: batch.map((text) => ({
-        content: { role: "user", parts: [{ text }] },
-        taskType: TaskType.RETRIEVAL_DOCUMENT,
-        ...(title ? { title } : {}),
-      })),
-    });
+    const requests: DimensionEmbedRequest[] = batch.map((text) => ({
+      content: { role: "user", parts: [{ text }] },
+      taskType: TaskType.RETRIEVAL_DOCUMENT,
+      outputDimensionality: EMBEDDING_DIMENSIONS,
+      ...(title ? { title } : {}),
+    }));
+    const response = await model.batchEmbedContents({ requests });
 
     for (const item of response.embeddings) {
       allEmbeddings.push(normalizeEmbedding(item.values));
