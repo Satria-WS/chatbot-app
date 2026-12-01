@@ -1,0 +1,6 @@
+sku,name,category,price_usd,stock_status,warranty_months,notes
+DM-101,DocuScanner Pro X1,Hardware,499.00,In Stock,24,High-speed duplex ADF document scanner at 60 ppm with USB-C and Ethernet.
+DM-102,VaultNAS 4-Bay Enterprise,Storage,899.00,In Stock,36,Supports RAID 5/6 and hardware AES-256 encryption for local document archiving.
+DM-103,SmartLabel Thermal Printer,Hardware,179.00,Low Stock,12,300 DPI direct thermal barcode and asset tag printer.
+DM-104,DocuMind Cloud Sync Add-on,Software,29.00,In Stock,12,Monthly per-seat license for automated folder ingestion and OCR indexing.
+DM-105,Compliance Audit Pack,Services,1250.00,In Stock,12,Includes annual SOC 2 readiness review and retention policy configuration.
