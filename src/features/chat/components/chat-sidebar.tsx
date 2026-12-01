@@ -21,7 +21,7 @@ type ChatSidebarProps = {
 export function ChatSidebar({ sessions, activeSessionId }: ChatSidebarProps) {
   const router = useRouter();
   const [isCreating, startCreate] = useTransition();
-  const [isDeleting, startDelete] = useTransition();
+  const [isDeleting, setIsDeleting] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<ChatSessionSummary | null>(
     null
   );
@@ -38,11 +38,12 @@ export function ChatSidebar({ sessions, activeSessionId }: ChatSidebarProps) {
     });
   };
 
-  const handleConfirmDelete = () => {
-    if (!deleteTarget) return;
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget || isDeleting) return;
     const targetId = deleteTarget.id;
 
-    startDelete(async () => {
+    setIsDeleting(true);
+    try {
       const result = await deleteSessionAction({ sessionId: targetId });
       if (!result.success) {
         toast.error(result.message);
@@ -55,7 +56,9 @@ export function ChatSidebar({ sessions, activeSessionId }: ChatSidebarProps) {
         router.push("/chat");
       }
       router.refresh();
-    });
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
