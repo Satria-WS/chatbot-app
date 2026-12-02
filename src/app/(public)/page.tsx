@@ -29,7 +29,7 @@ const FEATURES = [
     icon: SearchCheck,
     title: "Streaming Answers with Verifiable Citations",
     description:
-      "DeepSeek streams grounded responses with inline [Source N] markers and expandable cards showing exact file, page/row, and snippet.",
+      "Gemini streams grounded responses with inline [Source N] markers and expandable cards showing exact file, page/row, and snippet.",
   },
 ];
 
@@ -73,7 +73,7 @@ export default function LandingPage() {
           <div className="mx-auto max-w-3xl text-center">
             <Badge variant="secondary" className="mb-4 gap-1.5 px-3 py-1">
               <Lock className="h-3 w-3" />
-              Private RAG Workspace • DeepSeek + Gemini + pgvector
+              Private RAG Workspace • Gemini + pgvector
             </Badge>
 
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">

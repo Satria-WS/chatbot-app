@@ -108,7 +108,7 @@ export function ChatInterface({
                 title="Ask anything about your documents"
                 description={
                   availableDocuments.length > 0
-                    ? "DocuMind retrieves the most relevant excerpts using pgvector cosine similarity and streams cited answers via DeepSeek."
+                    ? "DocuMind retrieves the most relevant excerpts using pgvector cosine similarity and streams cited answers via Gemini."
                     : "Your knowledge base has no ready documents yet. Upload a PDF or CSV first to get grounded answers."
                 }
                 action={

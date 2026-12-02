@@ -6,7 +6,7 @@ PROJECT IMPLEMENTATION PLAN: DOCUMIND AI (RAG DOCUMENT & KNOWLEDGE ASSISTANT)
 
 --------------------------------------------------------------------------------
 
-* Project Title   : DocuMind AI — RAG Document & Knowledge Assistant
+* Project Title   : DocuMind AI â€” RAG Document & Knowledge Assistant
 * Version / Date  : v1.0.0 - 2026-12-01
 * Core Purpose    : Full-stack AI knowledge assistant that allows users to upload
                     PDF and CSV files (SOPs, product catalogs, technical docs)
@@ -15,7 +15,7 @@ PROJECT IMPLEMENTATION PLAN: DOCUMIND AI (RAG DOCUMENT & KNOWLEDGE ASSISTANT)
 * Target Roles    : Guest (Landing & Demo), Authenticated User (Knowledge Base & Chat)
 * Architecture    : Full-Stack Next.js (App Router) - Feature-Based + Thin Routing
 * AI & Vector Stack:
-  * LLM Generation : DeepSeek API (deepseek-chat via OpenAI-compatible SDK)
+  * LLM Generation : Gemini API (gemini-3.5-flash via OpenAI-compatible endpoint)
   * Embeddings     : Google Gemini API (text-embedding-004, 768 dimensions)
   * Vector Store   : PostgreSQL (Neon) + pgvector extension via Prisma ORM
 
@@ -88,77 +88,77 @@ Define models and pgvector extension in prisma/schema.prisma:
 --------------------------------------------------------------------------------
 Strictly follow this layout. Keep src/app/ thin and domain-free.
 
-├── prisma/
-│   ├── schema.prisma               # Database models, relations & vector field
-│   └── seed.ts                     # Optional sample SOP/catalog seed script
-├── public/                         # Static assets (icons, sample PDF/CSV for demo)
-├── src/
-│   ├── app/                        # 1. ROUTING LAYER (URLs, Layouts, Loading/Error)
-│   │   ├── (public)/               # Unauthenticated landing page
-│   │   │   └── page.tsx
-│   │   ├── (auth)/                 # Auth routes (URL excludes "(auth)")
-│   │   │   ├── layout.tsx
-│   │   │   ├── login/page.tsx
-│   │   │   └── register/page.tsx
-│   │   ├── (dashboard)/            # Protected routes (Requires Auth)
-│   │   │   ├── layout.tsx          # App Shell (Sidebar, Navbar, Session Check)
-│   │   │   ├── documents/
-│   │   │   │   ├── page.tsx        # Knowledge base list & upload UI
-│   │   │   │   ├── loading.tsx
-│   │   │   │   └── error.tsx
-│   │   │   └── chat/
-│   │   │       ├── page.tsx        # New chat / session redirect
-│   │   │       ├── [sessionId]/
-│   │   │       │   ├── page.tsx    # Active RAG chat workspace
-│   │   │       │   ├── loading.tsx
-│   │   │       │   └── error.tsx
-│   │   ├── api/                    # Auth callbacks, file ingestion & SSE streaming
-│   │   │   ├── auth/[...all]/route.ts
-│   │   │   ├── documents/upload/route.ts
-│   │   │   └── chat/stream/route.ts
-│   │   ├── globals.css
-│   │   └── layout.tsx              # Root layout (Fonts, Theme, Toaster)
-│   │
-│   ├── features/                   # 2. DOMAIN LAYER (Grouped by feature)
-│   │   ├── auth/
-│   │   │   ├── actions/            # login.ts, register.ts, logout.ts
-│   │   │   ├── components/         # login-form.tsx, register-form.tsx
-│   │   │   ├── schemas/            # auth-schema.ts (Zod)
-│   │   │   └── types/              # auth.types.ts
-│   │   │
-│   │   ├── documents/              # Knowledge Base & Ingestion Pipeline
-│   │   │   ├── actions/            # delete-document.ts, reindex-document.ts
-│   │   │   ├── queries/            # get-documents.ts, get-document-by-id.ts
-│   │   │   ├── services/           # parse-pdf.ts, parse-csv.ts, chunk-text.ts, ingest-document.ts
-│   │   │   ├── components/         # document-upload-dropzone.tsx, document-list.tsx, document-status-badge.tsx
-│   │   │   ├── schemas/            # document-schema.ts
-│   │   │   └── types/              # document.types.ts
-│   │   │
-│   │   └── chat/                   # Vector Retrieval, Streaming & Citations
-│   │       ├── actions/            # create-session.ts, delete-session.ts, save-message.ts
-│   │       ├── queries/            # get-sessions.ts, get-session-messages.ts, search-similar-chunks.ts
-│   │       ├── components/         # chat-interface.tsx, message-bubble.tsx, citation-card.tsx, document-selector.tsx
-│   │       ├── hooks/              # use-rag-stream.ts
-│   │       ├── schemas/            # chat-schema.ts
-│   │       └── types/              # chat.types.ts
-│   │
-│   ├── components/                 # 3. SHARED UI LAYER (Domain-agnostic)
-│   │   ├── ui/                     # Base primitives (shadcn/ui components)
-│   │   └── shared/                 # Cross-feature UI (navbar, empty-state, confirm-modal)
-│   │
-│   ├── lib/                        # 4. INFRASTRUCTURE & CONFIG
-│   │   ├── db.ts                   # Singleton Prisma client instance
-│   │   ├── auth.ts                 # Auth config & server session helpers
-│   │   ├── deepseek.ts             # DeepSeek client (OpenAI SDK + baseURL)
-│   │   ├── embeddings.ts           # Gemini text-embedding-004 client & batching
-│   │   └── utils.ts                # Formatters (file size, date) & cn() helper
-│   │
-│   ├── types/                      # 5. GLOBAL TYPES
-│   │   └── action-response.ts      # Standardized Server Action return contract
-│   │
-│   └── middleware.ts               # Edge/Server route guard & role redirects
-├── .env                            # Local secrets (gitignored)
-└── .env.example                    # Safe template of required env variables
+â”œâ”€â”€ prisma/
+â”‚   â”œâ”€â”€ schema.prisma               # Database models, relations & vector field
+â”‚   â””â”€â”€ seed.ts                     # Optional sample SOP/catalog seed script
+â”œâ”€â”€ public/                         # Static assets (icons, sample PDF/CSV for demo)
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ app/                        # 1. ROUTING LAYER (URLs, Layouts, Loading/Error)
+â”‚   â”‚   â”œâ”€â”€ (public)/               # Unauthenticated landing page
+â”‚   â”‚   â”‚   â””â”€â”€ page.tsx
+â”‚   â”‚   â”œâ”€â”€ (auth)/                 # Auth routes (URL excludes "(auth)")
+â”‚   â”‚   â”‚   â”œâ”€â”€ layout.tsx
+â”‚   â”‚   â”‚   â”œâ”€â”€ login/page.tsx
+â”‚   â”‚   â”‚   â””â”€â”€ register/page.tsx
+â”‚   â”‚   â”œâ”€â”€ (dashboard)/            # Protected routes (Requires Auth)
+â”‚   â”‚   â”‚   â”œâ”€â”€ layout.tsx          # App Shell (Sidebar, Navbar, Session Check)
+â”‚   â”‚   â”‚   â”œâ”€â”€ documents/
+â”‚   â”‚   â”‚   â”‚   â”œâ”€â”€ page.tsx        # Knowledge base list & upload UI
+â”‚   â”‚   â”‚   â”‚   â”œâ”€â”€ loading.tsx
+â”‚   â”‚   â”‚   â”‚   â””â”€â”€ error.tsx
+â”‚   â”‚   â”‚   â””â”€â”€ chat/
+â”‚   â”‚   â”‚       â”œâ”€â”€ page.tsx        # New chat / session redirect
+â”‚   â”‚   â”‚       â”œâ”€â”€ [sessionId]/
+â”‚   â”‚   â”‚       â”‚   â”œâ”€â”€ page.tsx    # Active RAG chat workspace
+â”‚   â”‚   â”‚       â”‚   â”œâ”€â”€ loading.tsx
+â”‚   â”‚   â”‚       â”‚   â””â”€â”€ error.tsx
+â”‚   â”‚   â”œâ”€â”€ api/                    # Auth callbacks, file ingestion & SSE streaming
+â”‚   â”‚   â”‚   â”œâ”€â”€ auth/[...all]/route.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ documents/upload/route.ts
+â”‚   â”‚   â”‚   â””â”€â”€ chat/stream/route.ts
+â”‚   â”‚   â”œâ”€â”€ globals.css
+â”‚   â”‚   â””â”€â”€ layout.tsx              # Root layout (Fonts, Theme, Toaster)
+â”‚   â”‚
+â”‚   â”œâ”€â”€ features/                   # 2. DOMAIN LAYER (Grouped by feature)
+â”‚   â”‚   â”œâ”€â”€ auth/
+â”‚   â”‚   â”‚   â”œâ”€â”€ actions/            # login.ts, register.ts, logout.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ components/         # login-form.tsx, register-form.tsx
+â”‚   â”‚   â”‚   â”œâ”€â”€ schemas/            # auth-schema.ts (Zod)
+â”‚   â”‚   â”‚   â””â”€â”€ types/              # auth.types.ts
+â”‚   â”‚   â”‚
+â”‚   â”‚   â”œâ”€â”€ documents/              # Knowledge Base & Ingestion Pipeline
+â”‚   â”‚   â”‚   â”œâ”€â”€ actions/            # delete-document.ts, reindex-document.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ queries/            # get-documents.ts, get-document-by-id.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ services/           # parse-pdf.ts, parse-csv.ts, chunk-text.ts, ingest-document.ts
+â”‚   â”‚   â”‚   â”œâ”€â”€ components/         # document-upload-dropzone.tsx, document-list.tsx, document-status-badge.tsx
+â”‚   â”‚   â”‚   â”œâ”€â”€ schemas/            # document-schema.ts
+â”‚   â”‚   â”‚   â””â”€â”€ types/              # document.types.ts
+â”‚   â”‚   â”‚
+â”‚   â”‚   â””â”€â”€ chat/                   # Vector Retrieval, Streaming & Citations
+â”‚   â”‚       â”œâ”€â”€ actions/            # create-session.ts, delete-session.ts, save-message.ts
+â”‚   â”‚       â”œâ”€â”€ queries/            # get-sessions.ts, get-session-messages.ts, search-similar-chunks.ts
+â”‚   â”‚       â”œâ”€â”€ components/         # chat-interface.tsx, message-bubble.tsx, citation-card.tsx, document-selector.tsx
+â”‚   â”‚       â”œâ”€â”€ hooks/              # use-rag-stream.ts
+â”‚   â”‚       â”œâ”€â”€ schemas/            # chat-schema.ts
+â”‚   â”‚       â””â”€â”€ types/              # chat.types.ts
+â”‚   â”‚
+â”‚   â”œâ”€â”€ components/                 # 3. SHARED UI LAYER (Domain-agnostic)
+â”‚   â”‚   â”œâ”€â”€ ui/                     # Base primitives (shadcn/ui components)
+â”‚   â”‚   â””â”€â”€ shared/                 # Cross-feature UI (navbar, empty-state, confirm-modal)
+â”‚   â”‚
+â”‚   â”œâ”€â”€ lib/                        # 4. INFRASTRUCTURE & CONFIG
+â”‚   â”‚   â”œâ”€â”€ db.ts                   # Singleton Prisma client instance
+â”‚   â”‚   â”œâ”€â”€ auth.ts                 # Auth config & server session helpers
+â”‚   â”‚   â”œâ”€â”€ gemini-chat.ts           # Gemini chat client (OpenAI SDK + baseURL)
+â”‚   â”‚   â”œâ”€â”€ embeddings.ts           # Gemini text-embedding-004 client & batching
+â”‚   â”‚   â””â”€â”€ utils.ts                # Formatters (file size, date) & cn() helper
+â”‚   â”‚
+â”‚   â”œâ”€â”€ types/                      # 5. GLOBAL TYPES
+â”‚   â”‚   â””â”€â”€ action-response.ts      # Standardized Server Action return contract
+â”‚   â”‚
+â”‚   â””â”€â”€ middleware.ts               # Edge/Server route guard & role redirects
+â”œâ”€â”€ .env                            # Local secrets (gitignored)
+â””â”€â”€ .env.example                    # Safe template of required env variables
 
 1. FEATURE SPECIFICATIONS (QUERIES, SERVICES & ACTIONS)
 
@@ -190,7 +190,7 @@ Strictly follow this layout. Keep src/app/ thin and domain-free.
         1. Authenticate session & validate prompt via Zod.
         2. Save user message to ChatMessage.
         3. Run search-similar-chunks.ts to retrieve top-5 context chunks.
-        4. Build grounded system prompt instructing DeepSeek (`deepseek-chat`) to cite sources using `[Source 1]`, `[Source 2]`, etc., and refuse outside-context claims.
+        4. Build grounded system prompt instructing Gemini (`gemini-3.5-flash`) to cite sources using `[Source 1]`, `[Source 2]`, etc., and refuse outside-context claims.
         5. Stream tokens via SSE; send final metadata event containing structured `citations[]` and persist assistant ChatMessage.
 
 1. STRICT CODING RULES & AI AGENT GUARDRAILS
@@ -232,7 +232,7 @@ Strictly follow this layout. Keep src/app/ thin and domain-free.
 * Always verify authenticated session inside every query, action, and API route.
 * Always scope vector similarity queries by `Document.userId = session.user.id`
     so users can NEVER retrieve chunks from another user's private files.
-* Never expose DEEPSEEK_API_KEY or GEMINI_API_KEY in NEXT_PUBLIC_ variables.
+* Never expose GEMINI_API_KEY in NEXT_PUBLIC_ variables.
 
 [Rule 6] RAG Grounding & Citation Integrity
 
@@ -247,9 +247,9 @@ Strictly follow this layout. Keep src/app/ thin and domain-free.
 --------------------------------------------------------------------------------
 [PHASE 1] Project Setup & Vector Infrastructure
   [ ] Initialize Next.js app and install dependencies from Section 2.
-  [ ] Configure .env and .env.example (DATABASE_URL, AUTH_SECRET, DEEPSEEK_API_KEY, GEMINI_API_KEY).
+  [ ] Configure .env and .env.example (DATABASE_URL, AUTH_SECRET, GEMINI_API_KEY).
   [ ] Enable `pgvector` in Neon PostgreSQL and run `npx prisma db push`.
-  [ ] Create singleton clients: src/lib/db.ts, src/lib/deepseek.ts, src/lib/embeddings.ts.
+  [ ] Create singleton clients: src/lib/db.ts, src/lib/gemini-chat.ts, src/lib/embeddings.ts.
   [ ] Define global ActionResponse<T> type in src/types/action-response.ts.
 
 [PHASE 2] Authentication & Route Protection
@@ -263,9 +263,9 @@ Strictly follow this layout. Keep src/app/ thin and domain-free.
   [ ] Build get-documents.ts, delete-document.ts, and UI components (dropzone + table).
   [ ] Test uploading 1 sample SOP PDF and 1 sample Product Catalog CSV; verify chunk count in DB.
 
-[PHASE 4] Vector Search, DeepSeek Streaming & Citation UI
+[PHASE 4] Vector Search, Gemini Streaming & Citation UI
   [ ] Implement search-similar-chunks.ts using cosine similarity (`<=>`) in Prisma `$queryRaw`.
-  [ ] Build POST /api/chat/stream combining retrieval + DeepSeek streaming + citation JSON payload.
+  [ ] Build POST /api/chat/stream combining retrieval + Gemini streaming + citation JSON payload.
   [ ] Build chat-interface.tsx, use-rag-stream.ts, and expandable citation-card.tsx (showing file name, page/row number, and matched snippet).
   [ ] Add document filter selector so users can query all files or specific files.
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { DEEPSEEK_MODEL, getDeepSeekClient } from "@/lib/deepseek";
+import { CHAT_MODEL, getChatClient } from "@/lib/gemini-chat";
 import { searchSimilarChunks } from "@/features/chat/queries/search-similar-chunks";
 import { streamChatSchema } from "@/features/chat/schemas/chat-schema";
 import type { CitationItem } from "@/features/chat/types/chat.types";
@@ -198,9 +198,9 @@ export async function POST(request: Request) {
             content: item.content,
           }));
 
-        const deepseek = getDeepSeekClient();
-        const completion = await deepseek.chat.completions.create({
-          model: DEEPSEEK_MODEL,
+        const chatModel = getChatClient();
+        const completion = await chatModel.chat.completions.create({
+          model: CHAT_MODEL,
           stream: true,
           temperature: 0.2,
           messages: [
