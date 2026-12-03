@@ -41,5 +41,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 #architecture
-architecture_chatbot.md
+
 /src/lib/generated/prisma

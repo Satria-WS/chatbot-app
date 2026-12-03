@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DocuMind AI - RAG Document & Knowledge Assistant
 
-## Getting Started
+> I architected and built the full-stack Next.js application, vector retrieval pipeline, and backend API using the **Google Gemini API (`gemini-3.5-flash-lite` for generation and `gemini-embedding-001` for 768-d embeddings)** with **Neon PostgreSQL (`pgvector`)**.
 
-First, run the development server:
+**Live Demo:** [https://chatbot-app-seven-zeta.vercel.app](https://chatbot-app-seven-zeta.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Demo Account:** `test@gmail.com` / `123456789`
+
+## Tech Stack & AI Flow
+
+**Tech Stack:** Next.js 16 (App Router, React 19, TypeScript), Tailwind CSS v4, shadcn/ui, Better Auth, Prisma 7, Google Gemini API (`gemini-3.5-flash-lite` + `gemini-embedding-001`), Neon PostgreSQL with pgvector.
+
+- **Ingestion:** An uploaded PDF or CSV is parsed, recursively chunked (800 chars, 150 overlap), embedded with `gemini-embedding-001`, and stored as 768-dimension vectors in pgvector.
+- **Retrieval:** The user's question is embedded with the `RETRIEVAL_QUERY` task type, matched against that user's chunks via cosine similarity (HNSW index, top-5, minimum 0.45), and the excerpts are injected into a numbered-source prompt.
+- **Generation:** `gemini-3.5-flash-lite` streams a grounded answer with inline `[Source N]` citations over SSE, or returns a deterministic "no relevant context" response when no chunk passes the similarity threshold.
+
+## Local Setup & .env
+
+**Required environment variables** (add these keys to `.env`; never commit the actual secret values):
+
+```env
+DATABASE_URL=
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=
+NEXT_PUBLIC_APP_URL=
+GEMINI_API_KEY=
+GEMINI_CHAT_MODEL=
+GEMINI_EMBEDDING_MODEL=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `DATABASE_URL` - Neon/PostgreSQL connection string with pgvector enabled.
+- `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` - Better Auth session secret and app base URLs.
+- `GEMINI_API_KEY` - server-only Google AI Studio key.
+- `GEMINI_CHAT_MODEL`, `GEMINI_EMBEDDING_MODEL` - optional overrides; default to `gemini-3.5-flash-lite` and `gemini-embedding-001`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Run locally:**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Before the first run, enable pgvector and create the HNSW index with `prisma/init-pgvector.sql`, then push the schema:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx prisma db push
+npx prisma generate
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000), register, upload a PDF or the sample CSV (`public/samples/product-catalog.csv`), and start asking questions.
