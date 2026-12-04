@@ -74,7 +74,7 @@ export async function ingestDocument({
           errorMessage: null,
         },
       });
-    });
+    }, { timeout: 30_000 });
 
     return { totalChunks: chunks.length };
   } catch (error) {
